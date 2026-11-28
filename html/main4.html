@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/style4.css">
+    <title>Корзина</title>
+    
+</head>
+<body>
+
+<div class="main-container">
+    <header class="header">
+        <div class="logo">
+            <a href="main.html"><img src="../img/logo.png" class="imglogo"></a>
+        </div>
+        <div class="nav-links">
+            <a href="main2.html" class="Katalog1"><span>Katalog</span></a>
+            <a href="main3.html" class="News1"><span>News</span></a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск...">
+            <span><img src="../img/lypa.png" class="img1"></span>
+        </div>
+        <div class="header-icons">
+            <a href="main4.html"><img src="../img/korz.png" class="img2"></a>
+            <span><img src="../img/polz.png" class="img3"></span>
+            <a href="main5.html"><img src="../img/serd.png" class="img4"></a>
+        </div>
+    </header>
+
+    <div class="section-title">Basket</div>
+
+    <div class="cart-items" id="cart-container">
+        <p style="text-align:center; font-size: 24px;">Загрузка...</p>
+    </div>
+
+    <div class="checkout-section">
+        <div class="summary-row">
+            <div class="summary-box summary-left">
+                <div class="summary-line">
+                    <span>Your cart:</span>
+                    <span id="total-items">0 items</span>
+                </div>
+                <div class="summary-line">
+                    <span>Total:</span>
+                    <span id="total-price">0 ₽</span>
+                </div>
+                <div class="promo-code">
+                    <span>Promo code:</span>
+                    <input type="text">
+                </div>
+            </div>
+                <div class="summary-box summary-right">
+                    <h3>With other banks</h3>
+                    <div class="banks">
+                        <a href=""><img src="../img/Новая папка (2)/4.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/5.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/6.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/7.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/8.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/9.png" class="imgicon"></a>
+                    </div>
+                </div>
+        </div>
+        <a href="#" class="btn-checkout" onclick="alert('Заказ оформлен!')">Go to the checkout process</a>
+    </div>
+</div>
+
+
+
+<script>
+    const products = {
+        1: { name: "Фигурка Cypher", price: 1099, img: "../img/2.png" },          
+        2: { name: "Фигурка Killjoy", price: 1099, img: "../img/3.png" },
+        3: { name: "Фигурка Reyna", price: 1099, img: "../img/4.png" },
+        4: { name: "Мини фигурка Sage", price: 599, img: "../img/5.png" },
+        5: { name: "Игрушка Gekko", price: 800, img: "../img/6.png" },
+        6: { name: "Набор маникенов", price: 1500, img: "../img/7.png" }
+    };
+
+
+    function renderCart() {
+        let cart = JSON.parse(localStorage.getItem('cart_db')) || [];
+        let container = document.getElementById('cart-container');
+        let totalItems = 0;
+        let totalPrice = 0;
+        
+        container.innerHTML = ''; 
+
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="text-align:center; font-size: 30px; padding: 50px;">Ваша корзина пока что пуста :< </p>';
+            document.getElementById('total-items').innerText = '0 items';
+            document.getElementById('total-price').innerText = '0 ₽';
+            return;
+        }
+
+        cart.forEach(item => {
+            let product = products[item.id];
+            if(!product) return;
+
+            totalItems += item.qty;
+            totalPrice += product.price * item.qty;
+
+            container.innerHTML += `
+                <div class="cart-item">
+                    <div class="item-image">
+                        <a href="main100.html?id=${item.id}">
+                        <img src="${product.img}">
+                        </a>
+                    </div>
+                        <div class="item-details">
+                            <a href="main100.html?id=${item.id}" style="text-decoration: none; color: black;">
+                        <div class="item-title">${product.name}</div>
+                            </a>
+                        <div class="item-price">${product.price}₽</div>
+                        <div class="quantity-control">
+                            <div class="qty-container">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${item.id})" style="margin-top: 10px; color: red; background: none; border: none; cursor: pointer;">Удалить</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('total-items').innerText = totalItems + ' items';
+        document.getElementById('total-price').innerText = totalPrice + ' ₽';
+    }
+
+
+
+function changeQty(id, change) {
+    let cart = JSON.parse(localStorage.getItem('cart_db'));
+    let item = cart.find(i => i.id === id);
+        
+    if (item) {
+        item.qty += change;
+        if (item.qty <= 0) {
+            cart = cart.filter(i => i.id !== id); 
+        }
+        localStorage.setItem('cart_db', JSON.stringify(cart));
+        renderCart(); 
+    }
+}
+
+function removeItem(id) {
+    let cart = JSON.parse(localStorage.getItem('cart_db'));
+    cart = cart.filter(i => i.id !== id);
+    localStorage.setItem('cart_db', JSON.stringify(cart));
+    renderCart();
+}
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+
+</body>
+</html>

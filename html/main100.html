@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/style100.css">
+    <title>Подробности</title>
+    
+</head>
+<body>
+
+<div class="main-container">
+    <header class="header">
+        <div class="logo">
+            <a href="main.html"><img src="../img/logo.png" class="imglogo"></a>
+        </div>
+        <div class="nav-links">
+            <a href="main2.html" class="Katalog1"><span>Katalog</span></a>
+            <a href="main3.html" class="News1"><span>News</span></a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск...">
+            <span><img src="../img/lypa.png" class="img1"></span>
+        </div>
+        <div class="header-icons">
+            <a href="main4.html"><img src="../img/korz.png" class="img2"></a>
+            <span><img src="../img/polz.png" class="img3"></span>
+            <a href="main5.html"><img src="../img/serd.png" class="img4"></a>
+        </div>
+    </header>
+
+    <div class="divider-line"></div>
+
+    <div class="product-container">
+        <div class="product-image-wrapper">
+            <img id="p-img" src="" alt="Product">
+        </div>
+
+        <div class="product-info">
+            <div class="product-title" id="p-title">Загрузка...</div>
+
+            <div class="specs-box">
+                <div class="specs-title">About the product:</div>
+                <table class="specs-table">
+                    <tr><td>Type</td><td>Poster</td></tr>
+                    <tr><td>The genre of the painting</td><td>Anime</td></tr>
+                    <tr><td>Decoration</td><td>Without a frame</td></tr>
+                </table>
+            </div>
+
+            <div class="purchase-box">
+                <div class="purchase-main">
+                    
+                    <div class="price-row">
+                        <div class="price-box" id="p-price">0 ₽</div>
+                        <button class="discount-btn" onclick="alert('Поздравляю! Ты активировал промокод на скидочку :> Вот твой промокод: VALORANT228')">Get a discount</button>
+                    </div>
+                    <div class="action-row">
+                        <div class="reviews-info">
+                            <div>★ There are no reviews.</div>
+                            <div>Ask a question. ?</div>
+                        </div>
+                        <!-- Кнопка добавления в корзину -->
+                        <button class="add-to-basket-btn" id="p-add-btn">Into a basket</button>
+                    </div>
+                </div>
+                    <div class="bank-sidebar">
+                        <a href=""><img src="../img/Новая папка (2)/4.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/5.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/6.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/7.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/8.png" class="imgicon"></a>
+                        <a href=""><img src="../img/Новая папка (2)/9.png" class="imgicon"></a>
+                        <div class="sidebar-text">With
+                            other
+                            banks</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<script>
+    const products = {
+        1: { name: "Фигурка Cypher", price: 1099, img: "../img/2.png", },
+        2: { name: "Фигурка Killjoy", price: 1099, img: "../img/3.png" },
+        3: { name: "Фигурка Reyna", price: 1099, img: "../img/4.png" },
+        4: { name: "Мини фигурка Sage", price: 599, img: "../img/5.png" },
+        5: { name: "Игрушка Gekko", price: 800, img: "../img/6.png" },
+        6: { name: "Набор маникенов", price: 1500, img: "../img/7.png" }
+    };
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id')) || 1; 
+
+        let product = products[productId];
+
+        if (product) {
+            document.getElementById('p-title').innerText = product.name;
+            document.getElementById('p-img').src = product.img;
+            document.getElementById('p-price').innerText = product.price + ' ₽';
+
+            let btn = document.getElementById('p-add-btn');
+            btn.onclick = function() {
+                let cart = JSON.parse(localStorage.getItem('cart_db')) || [];
+                let item = cart.find(i => i.id === productId);
+                
+                if (item) {
+                    item.qty += 1;
+                } else {
+                    cart.push({ id: productId, qty: 1 });
+                }
+                localStorage.setItem('cart_db', JSON.stringify(cart));
+                alert('Вы добавили товар в корзину :> ');
+            };
+        }
+    });
+</script>
+</body>
+</html>

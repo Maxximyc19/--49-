@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/style5.css">
+    <title>Избранное</title>
+    
+</head>
+<body>
+
+<div class="main-container">
+    <header class="header">
+        <div class="logo">
+            <a href="main.html"><img src="../img/logo.png" class="imglogo"></a>
+        </div>
+        <div class="nav-links">
+            <a href="main2.html" class="Katalog1"><span>Katalog</span></a>
+            <a href="main3.html" class="News1"><span>News</span></a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск...">
+            <span><img src="../img/lypa.png" class="img1"></span>
+        </div>
+        <div class="header-icons">
+            <a href="main4.html"><img src="../img/korz.png" class="img2"></a>
+            <span><img src="../img/polz.png" class="img3"></span>
+            <a href="main5.html"><img src="../img/serd.png" class="img4"></a>
+        </div>
+    </header>
+
+    <div class="section-title">Chosen</div>
+
+    <div class="chosen-container" id="favorites-container">
+        <p style="text-align:center; font-size: 24px;">Загрузка...</p>
+    </div>
+
+</div>
+
+
+
+<script>
+    const products = {
+        1: { name: "Фигурка Cypher", price: 1099, img: "../img/2.png" },          
+        2: { name: "Фигурка Killjoy", price: 1099, img: "../img/3.png" },
+        3: { name: "Фигурка Reyna", price: 1099, img: "../img/4.png" },
+        4: { name: "Мини фигурка Sage", price: 599, img: "../img/5.png" },
+        5: { name: "Игрушка Gekko", price: 800, img: "../img/6.png" },
+        6: { name: "Набор маникенов", price: 1500, img: "../img/7.png" }
+    };
+
+
+    function renderFavorites() {
+        let favs = JSON.parse(localStorage.getItem('favorites_db')) || [];
+        let container = document.getElementById('favorites-container');
+        container.innerHTML = '';
+
+        if (favs.length === 0) {
+            container.innerHTML = '<p style="text-align:center; font-size: 30px; padding: 50px;">В избранном пока пустовато :< </p>';
+            return;
+        }
+
+        favs.forEach(id => {
+            let product = products[id];
+            if(!product) return;
+
+            container.innerHTML += `
+                <div class="chosen-item">
+                    <div class="item-image">
+                        <a href="main100.html?id=${id}">
+                        <img src="${product.img}">
+                        </a>
+                    </div>
+                        <div class="item-details">
+                            <a href="main100.html?id=${id}" style="text-decoration: none; color: black;">
+                        <div class="item-title">${product.name}</div>
+                            </a>
+                        <div class="item-price">${product.price}₽</div>
+                        <div class="quantity-control" style="margin-top:20px;">
+                            <button class="btn-buy" style="width: 150px; height: 50px; border: black 3px solid; background-color: #b9a3ff; border-radius: 30px; font-size: 25px" onclick="addToCartFromFav(${id})">Buy</button>
+                        </div>
+                        <div class="heart-btn" onclick="removeFromFav(${id})" style="position:absolute; bottom:15px; right:20px; font-size:40px; cursor:pointer;">❤️</div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+
+    function removeFromFav(id) {
+        let favs = JSON.parse(localStorage.getItem('favorites_db'));
+        favs = favs.filter(item => item !== id);
+        localStorage.setItem('favorites_db', JSON.stringify(favs));
+        renderFavorites(); 
+    }
+
+
+    function addToCartFromFav(id) {
+        let cart = JSON.parse(localStorage.getItem('cart_db')) || [];
+        let item = cart.find(i => i.id === id);
+        
+        if (item) {
+            item.qty += 1;
+        } else {
+            cart.push({ id: id, qty: 1 });
+        }
+        localStorage.setItem('cart_db', JSON.stringify(cart));
+        alert('Вы добавили товар в корзину :> ');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderFavorites);
+</script>
+</body>
+</html>
